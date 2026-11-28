@@ -1,0 +1,35 @@
+.maker h1 { max-width: none; }
+.maker label, .maker legend { display: block; margin: 18px 0 6px; color: var(--ink); font-weight: 700; }
+.maker .aside { font-weight: 400; color: var(--graphite); font-size: 0.9rem; }
+.maker input[type="text"], .maker textarea, .maker select {
+  width: 100%; font: 400 1rem/1.4 var(--body); color: var(--ink); background: var(--paper);
+  border: 2px solid var(--ink); border-radius: 6px; padding: 10px 12px;
+}
+.maker textarea { resize: vertical; min-height: 9rem; }
+.maker input:focus-visible, .maker textarea:focus-visible, .maker select:focus-visible, .maker .choice input:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.maker .row { display: grid; grid-template-columns: minmax(0, 9rem) minmax(0, 1fr); gap: 20px; align-items: start; }
+.maker fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.maker .choice { display: inline-flex; align-items: center; gap: 6px; margin: 4px 14px 4px 0; font-weight: 400; color: var(--graphite); }
+.maker .choice input { width: 18px; height: 18px; accent-color: var(--ink); }
+.maker .level-help { margin: 6px 0 20px; min-height: 1.4em; }
+.maker .controls { margin-top: 4px; }
+button.primary { background: var(--thread); border-color: var(--thread); color: #1d1206; }
+button.primary:hover { background: #f09a57; }
+.error { min-height: 1.6em; margin: 14px 0 0; color: #a3261b; font-weight: 700; }
+
+.sheet h2 { margin: 2px 0 12px; color: var(--ink); font: 800 1.6rem/1.15 var(--display); letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.ws-grid { display: block; width: 100%; height: auto; }
+.ws-grid text { font-family: var(--body); font-weight: 700; fill: var(--ink); }
+.ws-grid .hl { stroke: var(--thread); stroke-opacity: 0.5; stroke-linecap: round; }
+.ws-list { list-style: none; margin: 16px 0 2px; padding: 0; columns: 3 8rem; column-gap: 16px; }
+.ws-list li { break-inside: avoid; padding: 2px 0; color: var(--ink); font-weight: 700; overflow-wrap: anywhere; }
+.ws-list li::before { content: ""; display: inline-block; width: 0.8em; height: 0.8em; margin-right: 8px; border: 2px solid var(--sage); border-radius: 3px; vertical-align: -0.05em; }
+.key { display: none; }
+
+@media print {
+  .maker .pitch, .hint { display: none !important; }
+  .sheet { border: none; padding: 0; }
+  .sheet h2 { font-size: 22pt; }
+  .key { display: block; break-before: page; }
+  .ws-list { columns: 3; }
+}

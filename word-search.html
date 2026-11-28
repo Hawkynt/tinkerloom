@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free printable word search maker | tinkerloom</title>
+<meta name="description" content="Make your own printable word search in seconds. Type your words, pick a size and level, print it with an answer key. Free, no sign-up.">
+<meta property="og:title" content="Free printable word search maker">
+<meta property="og:description" content="Type your words, print a word search with an answer key. Free, no sign-up.">
+<link rel="icon" href="mark.svg">
+<link rel="canonical" href="https://hawkynt.github.io/tinkerloom/word-search.html">
+<link rel="preload" href="fonts/bricolage-grotesque-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="word-search.css">
+<script type="module" src="word-search-app.js"></script>
+</head>
+<body>
+<div class="page">
+  <a class="brand" href="./"><img src="mark.svg" alt="">tinkerloom</a>
+
+  <main class="hero maker">
+    <form id="form" class="pitch" novalidate>
+      <h1>Word search maker</h1>
+      <p>Type your words, pick a size, print. The answer key goes on page two.</p>
+
+      <label for="title">Puzzle title</label>
+      <input id="title" name="t" type="text" value="Word search" maxlength="40" autocomplete="off">
+
+      <label for="words">Words <span class="aside">one per line, or separated by commas</span></label>
+      <textarea id="words" name="w" rows="7" spellcheck="false">Snowflake
+Mitten
+Cocoa
+Sled
+Frost
+Scarf
+Blanket
+Polar bear</textarea>
+
+      <div class="row">
+        <div>
+          <label for="size">Grid size</label>
+          <select id="size" name="s">
+            <option value="10">10 × 10</option>
+            <option value="12" selected>12 × 12</option>
+            <option value="15">15 × 15</option>
+            <option value="18">18 × 18</option>
+            <option value="20">20 × 20</option>
+          </select>
+        </div>
+        <fieldset>
+          <legend>Level</legend>
+          <label class="choice"><input type="radio" name="l" value="easy"> Easy</label>
+          <label class="choice"><input type="radio" name="l" value="medium" checked> Medium</label>
+          <label class="choice"><input type="radio" name="l" value="hard"> Hard</label>
+        </fieldset>
+      </div>
+      <p class="aside level-help" id="level-help"></p>
+
+      <div class="controls">
+        <button id="make" type="submit" class="primary">Make puzzle</button>
+        <button id="answers" type="button" aria-pressed="false">Show answers</button>
+        <button id="print" type="button">Print</button>
+      </div>
+      <p id="error" class="error" role="alert"></p>
+    </form>
+
+    <div>
+      <section id="sheet" class="board-wrap sheet" aria-labelledby="sheet-title">
+        <h2 id="sheet-title"></h2>
+        <svg id="grid" class="ws-grid" role="img" aria-label="Word search grid"></svg>
+        <ul id="list" class="ws-list"></ul>
+      </section>
+      <section id="key" class="board-wrap sheet key" aria-hidden="true">
+        <h2 id="key-title"></h2>
+        <svg id="key-grid" class="ws-grid"></svg>
+      </section>
+      <p class="hint">Want ready-made puzzles? <a href="./#packs">Free printable packs</a> with mazes, sudoku and word searches.</p>
+    </div>
+  </main>
+</div>
+</body>
+</html>
